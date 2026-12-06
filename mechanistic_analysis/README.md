@@ -17,7 +17,7 @@ across surface phrasing and not artefacts of any single prompt.
 | 1. Extract activations on the 751-word Troche pool, three prompts. | `extract_rating_activations.py` | `activations/<variant>_<model>/prompt{1,2,3}.json` |
 | 2. Pearson r per (layer, feature, dimension), averaged across prompts. | `evaluate.py` | `evaluations/<variant>_<model>/<dim>.md` (top 100 features per dimension) |
 
-Step 1 needs a CUDA GPU. Step 2 is CPU-only; reviewers can run it directly
+Step 1 needs a CUDA GPU. Step 2 is CPU-only; it can be run directly
 on the shipped sample without any GPU.
 
 ## What is shipped
@@ -121,7 +121,7 @@ mechanistic_analysis/
     prompts/                          three prompt phrasings (markdown)
   activations/
     resid_post_4b/prompt{1,2,3}.json  shipped sample activation cache
-  evaluations/                        produced by evaluate.py (gitignored)
+  evaluations/                        produced by evaluate.py
   libs/                               GPU clones of SAELens / TransformerLens
                                       (created in step 2 above; gitignored)
 ```
@@ -129,3 +129,7 @@ mechanistic_analysis/
 The Rating Experiment human ratings live in
 `../rating_experiment/data/human_ground_truth_ratings.csv` and are read
 directly from there by both scripts -- no copy is duplicated here.
+
+## Feature-identification corpus
+
+`data/feature_detection_corpus.csv` holds the sentences used to identify candidate SAE features: 4,250 rows for 425 nouns (10 sentences per noun), generated with Gemini 3.1 Pro. Columns: `target_noun`, `category`, `subcategory`, `source_set`, `sentence_without_target` (the sentence with its final target noun removed).

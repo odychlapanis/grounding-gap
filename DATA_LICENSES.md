@@ -35,9 +35,9 @@ original licenses, listed below.
   used by `evaluate.py`. Users should cite Kelly et al. (2024) when using
   this experiment.
 
-## Experiment 3: Troche et al. (2017)
+## Rating experiment: Troche et al. (2017)
 
-- **Dataset**: 14-dimension Likert ratings for 750 words spanning
+- **Dataset**: 14-dimension Likert ratings for 751 words spanning
   concreteness.
 - **Citation**:
   > Troche, J., Crutch, S. J., & Reilly, J. (2017). Defining a Conceptual

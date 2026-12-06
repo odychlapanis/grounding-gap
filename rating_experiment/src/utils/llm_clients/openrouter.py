@@ -1,6 +1,6 @@
 """OpenRouter client using the OpenAI Python SDK.
 
-Set OPENROUTER_API_KEY in your environment (or .env at the supplementary root).
+Set OPENROUTER_API_KEY in your environment (or .env at the repository root).
 Pass any OpenRouter-supported model id, e.g.:
   - openai/gpt-5.4
   - anthropic/claude-sonnet-4-6

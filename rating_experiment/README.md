@@ -17,8 +17,8 @@ the published human norms via Pearson r.
 
 ## Requirements
 
-The same environment serves all experiments in `supplementary/`. From the
-`supplementary/` root:
+The same environment serves all experiments in this repository. From the
+repository root:
 
 ```setup
 python3 -m venv .venv

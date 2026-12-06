@@ -3,7 +3,7 @@
 For each experiment with coded outputs, this script:
   1. Discovers every model directory under coded_generations/exp{1,2}/.
   2. Loads all run CSVs per model and averages per-word frequency vectors.
-  3. Merges against data/{harpaintner,kelly}/human_norms_proper.csv and
+  3. Merges against data/experiment_{1,2}/human_norms.csv and
      computes per-category Pearson r and the headline Mean r.
   4. Writes a markdown leaderboard to evaluations.md (one section per
      experiment, sorted by Mean r descending).
@@ -25,6 +25,7 @@ from scipy import stats
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from human_ceiling import exp1_human_ceiling
 from src.experiments import ROOT, ExperimentConfig, get_config
 
 OUT_PATH = os.path.join(ROOT, "evaluations.md")
@@ -119,12 +120,17 @@ def evaluate_experiment(cfg: ExperimentConfig) -> Tuple[List[Dict], Optional[flo
     return rows, None
 
 
-def render_table(cfg: ExperimentConfig, rows: List[Dict]) -> str:
+def render_table(cfg: ExperimentConfig, rows: List[Dict],
+                 ceiling: Optional[Dict[str, float]] = None) -> str:
     if not rows:
         return f"No coded runs found under `coded_generations/{cfg.name}/`.\n"
     header = ["Rank", "Model", "Runs", "Mean r"] + cfg.cat_labels
     sep = ["---"] * len(header)
     lines = ["| " + " | ".join(header) + " |", "| " + " | ".join(sep) + " |"]
+    if ceiling is not None:
+        cells = ["", "*Estimated human ceiling*", "", f"*{ceiling['mean']:.3f}*"]
+        cells += [f"*{ceiling[c]:.3f}*" for c in cfg.cats]
+        lines.append("| " + " | ".join(cells) + " |")
     for i, r in enumerate(rows, 1):
         cells = [str(i), f"`{r['model']}`", str(r["runs"]), f"{r['mean']:.3f}"]
         cells += [f"{r[c]:.3f}" for c in cfg.cats]
@@ -140,7 +146,8 @@ def main():
         title = "Experiment 1 (Harpaintner et al. 2018)" if exp_id == 1 else "Experiment 2 (Kelly et al. 2024)"
         chunks.append(f"## {title}")
         chunks.append("")
-        chunks.append(render_table(cfg, rows))
+        ceiling = exp1_human_ceiling() if exp_id == 1 else None
+        chunks.append(render_table(cfg, rows, ceiling))
         chunks.append("")
 
     with open(OUT_PATH, "w") as f:

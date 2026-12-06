@@ -1,7 +1,7 @@
 # GPU dependencies for the mechanistic analysis (SAE feature extraction +
 # per-dimension Pearson correlation against Troche ratings). Install into a
 # CUDA-capable environment, separate from the openrouter-only env at the
-# supplementary root.
+# repository root.
 
 # Core
 numpy>=1.24

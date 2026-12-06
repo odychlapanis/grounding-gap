@@ -14,8 +14,8 @@ This directory reproduces Experiments 1 and 2 of the paper. Both experiments pro
 
 ## Requirements
 
-The same environment serves all experiments in `supplementary/`. From the
-`supplementary/` root:
+The same environment serves all experiments in this repository. From the
+repository root:
 
 ```setup
 python3 -m venv .venv
@@ -39,7 +39,7 @@ This downloads the source files from the authors' OSF project (<https://osf.io/e
 
 ## Try it: see the leaderboard on the preloaded sample
 
-The repository ships with 10 generation runs and 10 coded runs for five sample models (`gemma-3-4b-it`, `gemma-3-12b-it`, `claude-opus-4.6`, `gemini-3.1-pro`, `openai-gpt-5.4`) on both experiments. Reproduce the headline leaderboards immediately, no API key required:
+The repository ships with 10 generation runs and 10 coded runs for all 21 models on Experiment 1 and for five models (`gemma-3-4b-it`, `gemma-3-12b-it`, `claude-opus-4.6`, `gemini-3.1-pro`, `openai-gpt-5.4`) on Experiment 2. Reproduce the headline leaderboards immediately, no API key required:
 ```evaluate
 python evaluate.py
 cat evaluations.md
@@ -72,16 +72,17 @@ python evaluate.py
 ```
 Discovers every model directory under `coded_generations/`, averages per-word frequency vectors across runs, merges against the human norms, computes per-category Pearson r and Mean r, and writes `evaluations.md` (one section per experiment, sorted by Mean r descending).
 
+The Experiment 1 table starts with the estimated human ceiling, computed by `human_ceiling.py`.
+
 ## Layout
 
 ```
-supplementary/
+property_generation_experiments/
   README.md             this file
-  .env.example          template: copy to .env and add your OpenRouter key
-  requirements.txt
   generate.py           free property generation for one (experiment, model)
   code.py               LLM-coding of generated properties
   evaluate.py           build evaluations.md leaderboard
+  human_ceiling.py      estimated human ceiling for Experiment 1
   src/
     experiments.py      per-experiment config (paths, categories, stimulus loading)
     parsers.py          response/coder parsers and frequency vectors
@@ -104,6 +105,6 @@ supplementary/
       raw/                          source files from https://osf.io/eh5dk/
       human_norms.csv               235-row gold reference (Abstract + Emotion subset)
       coding_human_norms_ground_truth.csv  per-clue gold for the coding prompt
-  generations/          5 sample models x 10 runs preloaded; new runs added by generate.py
-  coded_generations/    5 sample models x 10 coded runs preloaded; new runs added by code.py
+  generations/          10 runs per model preloaded (21 models for Experiment 1, 5 for Experiment 2); new runs added by generate.py
+  coded_generations/    10 coded runs per model preloaded; new runs added by code.py
 ```
